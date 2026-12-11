@@ -149,5 +149,38 @@ faqList.addEventListener("click", (event) => {
   panel.hidden = isOpen;
 });
 
+const contactForm = document.querySelector("#contact-form");
+const nameInput = document.querySelector("#name");
+const nameError = document.querySelector("#name-error");
+
+contactForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  let isValid = true;
+  const name = nameInput.value.trim();
+  const phone = document.querySelector("#phone").value;
+  const service = document.querySelector("#service").value;
+  const message = document.querySelector("#message").value;
+
+  if (name === "") {  
+    nameError.textContent = "Nama wajib diisi.";
+    nameError.hidden = false;
+    isValid = false;
+  } else if (name.length < 3) {
+    nameError.textContent = "Nama minimal 3 karakter.";
+    nameError.hidden = false;
+    isValid = false;
+  } else {
+    nameError.textContent = "";
+    nameError.hidden = true;
+  }
+
+  if (!isValid) {
+    return;
+  }
+  console.log("kolom berikutnya diperiksa");
+  console.log("Nama:", name);
+});
+
 loadServices();
 loadProjects();
