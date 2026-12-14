@@ -161,6 +161,7 @@ contactForm.addEventListener("submit", (event) => {
   let isValid = true;
   const name = nameInput.value.trim();
   const phone = phoneInput.value.trim();
+  const phoneDigits = phone.replace(/\D/g, "");
   const service = document.querySelector("#service").value;
   const message = document.querySelector("#message").value;
 
@@ -178,7 +179,7 @@ contactForm.addEventListener("submit", (event) => {
   }
 
   if (phone === "") {
-    phoneError.textContent = "Nomor Whatsapp wajib diisi.";
+    phoneError.textContent = "Nomor WhatsApp wajib diisi.";
     phoneError.hidden = false;
     isValid = false;
   } else {
@@ -189,6 +190,8 @@ contactForm.addEventListener("submit", (event) => {
   if (!isValid) {
     return;
   }
+
+  console.log("Nomor bersih:", phoneDigits);
   console.log("Nama:", name);
   console.log("Nomor:", phone);
 });
