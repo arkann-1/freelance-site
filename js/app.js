@@ -152,17 +152,19 @@ faqList.addEventListener("click", (event) => {
 const contactForm = document.querySelector("#contact-form");
 const nameInput = document.querySelector("#name");
 const nameError = document.querySelector("#name-error");
+const phoneInput = document.querySelector("#phone");
+const phoneError = document.querySelector("#phone-error");
 
 contactForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
   let isValid = true;
   const name = nameInput.value.trim();
-  const phone = document.querySelector("#phone").value;
+  const phone = phoneInput.value.trim();
   const service = document.querySelector("#service").value;
   const message = document.querySelector("#message").value;
 
-  if (name === "") {  
+  if (name === "") {
     nameError.textContent = "Nama wajib diisi.";
     nameError.hidden = false;
     isValid = false;
@@ -175,11 +177,20 @@ contactForm.addEventListener("submit", (event) => {
     nameError.hidden = true;
   }
 
+  if (phone === "") {
+    phoneError.textContent = "Nomor Whatsapp wajib diisi.";
+    phoneError.hidden = false;
+    isValid = false;
+  } else {
+    phoneError.textContent = "";
+    phoneError.hidden = true;
+  }
+
   if (!isValid) {
     return;
   }
-  console.log("kolom berikutnya diperiksa");
   console.log("Nama:", name);
+  console.log("Nomor:", phone);
 });
 
 loadServices();
